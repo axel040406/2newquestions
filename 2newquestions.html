@@ -1,0 +1,294 @@
+
+
+<script>
+
+  const app = document.getElementById("app");
+
+
+  const questions = [
+
+    {
+
+      question: "Doudou, la peluche qui représente notre relation, c'est…",
+
+      answers: ["Notre histoire", "Moi quand je ne suis pas là", "Notre complicité", "Tout notre amour"],
+
+      correct: 3
+
+    },
+
+    {
+
+      question: "Quand on est ensemble, qui est le plus possessif (en mode love) ?",
+
+      answers: ["Choupa", "Moi", "Toi", "Un peu tout le monde"],
+
+      correct: 3
+
+    },
+
+    {
+
+      question: "Pour toi, je suis surtout…",
+
+      answers: ["Ton amoureux", "Ton refuge", "Ton pote gay", "Tout ça à la fois"],
+
+      correct: 3
+
+    },
+
+    {
+
+      question: "Sur 10, tu me notes combien ? 💖",
+
+      answers: ["10/10", "11 - 1 😏", "12 - 2 😘", "0 + 10 💕"],
+
+      correct: 3
+
+    },
+
+    {
+
+      question: "Devine combien de bisous j’ai mis sur ton portrait pour ton cadeau 😍",
+
+      answers: ["60 😘", "50 💋", "60 💖", "100 ❤️"],
+
+      correct: 3
+
+    }
+
+  ];
+
+
+  let currentQuestion = -1;
+
+
+  function showDisclaimer() {
+
+    app.innerHTML = `
+
+      <h1>💌 Petit Jeu d'Amour 💌</h1>
+
+      <p>
+
+        Salut mon cœur 💗<br><br>
+
+        Avant la grande question finale, on va faire un petit retour en arrière.<br>
+
+        C'est un petit jeu amusant et romantique 💕<br><br>
+
+        Tu vas répondre à quelques questions sur nous…
+
+      </p>
+
+      <button class="btn" onclick="startGame()">Je suis prête</button>
+
+    `;
+
+  }
+
+
+  function startGame() {
+
+    currentQuestion = 0;
+
+    showQuestion();
+
+  }
+
+
+  function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+    let answersHTML = "";
+
+
+    q.answers.forEach((a, index) => {
+
+      answersHTML += `
+
+        <button class="answer-btn" onclick="checkAnswer(${index})">
+
+          ${a}
+
+        </button>
+
+      `;
+
+    });
+
+
+    app.innerHTML = `
+
+      <h1>Question ${currentQuestion + 1}</h1>
+
+      <p>${q.question}</p>
+
+      <div class="answers">${answersHTML}</div>
+
+    `;
+
+  }
+
+
+  function checkAnswer(index) {
+
+    const q = questions[currentQuestion];
+
+
+    if (index === q.correct) {
+
+      showGoodAnswer();
+
+    } else {
+
+      showBadAnswer();
+
+    }
+
+  }
+
+
+  function showGoodAnswer() {
+
+    app.innerHTML = `
+
+      <h1>💖 Bonne réponse 💖</h1>
+
+      <p>
+
+        Évidemment mon amour 😘<br>
+
+        Tu me connais trop bien 💕
+
+      </p>
+
+      <button class="btn" onclick="nextQuestion()">
+
+        Continuer
+
+      </button>
+
+    `;
+
+  }
+
+
+  function showBadAnswer() {
+
+    app.innerHTML = `
+
+      <h1>😏 Presque…</h1>
+
+      <p>
+
+        Pas grave mon cœur 💗<br>
+
+        Je t’aime quand même plus que tout 😘
+
+      </p>
+
+      <button class="btn" onclick="nextQuestion()">
+
+        Continuer
+
+      </button>
+
+    `;
+
+  }
+
+
+  function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (currentQuestion < questions.length) {
+
+      showQuestion();
+
+    } else {
+
+      showFinalQuestion();
+
+    }
+
+  }
+
+
+  function showFinalQuestion() {
+
+    app.innerHTML = `
+
+      <h1>Question Ultime</h1>
+
+      <p>
+
+        Après toutes ces petites épreuves…<br><br>
+
+        Veux-tu être ma Valentine ? 💕
+
+      </p>
+
+      <div class="answers">
+
+        <button class="answer-btn" onclick="yesAnswer()">Oui</button>
+
+        <button class="answer-btn" onclick="yesAnswer()">Évidemment</button>
+
+      </div>
+
+    `;
+
+  }
+
+
+  function yesAnswer() {
+
+    app.innerHTML = `
+
+      <h1>JE T'AIME 💖</h1>
+
+      <p>
+
+        Merci d'avoir dit oui mon amour.<br>
+
+        Tu es ma Valentine pour toujours 💕
+
+      </p>
+
+      <p>💐💐💐</p>
+
+    `;
+
+  }
+
+
+  showDisclaimer();
+
+
+  // Cœurs en arrière-plan
+
+  for (let i = 0; i < 20; i++) {
+
+    const heart = document.createElement('div');
+
+    heart.classList.add('heart-bg');
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+
+    heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+
+    heart.textContent = '💖';
+
+    document.body.appendChild(heart);
+
+  }
+
+</script>
+
+
